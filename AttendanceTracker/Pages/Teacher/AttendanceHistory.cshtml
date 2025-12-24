@@ -1,0 +1,49 @@
+@page
+@model AttendanceTracker.Pages.Teacher.AttendanceHistoryModel
+@{
+    ViewData["Title"] = "Attendance History";
+}
+
+<div class="max-w-5xl mx-auto p-6">
+    <div class="bg-gray-900/80 border border-pink-600 rounded-xl p-6 shadow-lg">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-4">
+                <a asp-page="MyCourses" class="px-3 py-2 rounded-md border border-gray-700 text-pink-300 hover:bg-black/20">&larr; Back</a>
+                <h1 class="text-2xl font-bold text-white">@Model.Course?.Name - History</h1>
+            </div>
+            <div class="text-sm text-pink-200">Attendance summary by date</div>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-white">
+                <thead>
+                    <tr class="text-pink-300">
+                        <th class="px-3 py-2">Date</th>
+                        <th class="px-3 py-2">P (Present)</th>
+                        <th class="px-3 py-2">A (Absent)</th>
+                        <th class="px-3 py-2">L (Late)</th>
+                        <th class="px-3 py-2">E (Excused)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var date in Model.UniqueDates)
+                    {
+                        var dayAttendances = Model.Attendances.Where(a => a.Date == date).ToList();
+                        <tr class="border-b border-gray-800">
+                            <td class="px-3 py-2">@date.ToString("yyyy-MM-dd")</td>
+                            <td class="px-3 py-2"><span class="inline-block px-2 py-1 rounded text-black bg-pink-300">@dayAttendances.Count(a => a.Status == "P")</span></td>
+                            <td class="px-3 py-2"><span class="inline-block px-2 py-1 rounded text-white bg-red-600">@dayAttendances.Count(a => a.Status == "A")</span></td>
+                            <td class="px-3 py-2"><span class="inline-block px-2 py-1 rounded text-black bg-yellow-300">@dayAttendances.Count(a => a.Status == "L")</span></td>
+                            <td class="px-3 py-2"><span class="inline-block px-2 py-1 rounded text-black bg-sky-300">@dayAttendances.Count(a => a.Status == "E")</span></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        @if (Model.Attendances.Count == 0)
+        {
+            <div class="mt-6 text-pink-200">No attendance records yet.</div>
+        }
+    </div>
+</div>

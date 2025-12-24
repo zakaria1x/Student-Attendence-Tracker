@@ -1,0 +1,89 @@
+@page
+@model AttendanceTracker.Pages.Admin.CoursesModel
+@{
+    ViewData["Title"] = "Manage Courses";
+}
+
+<div class="max-w-6xl mx-auto p-6">
+    <div class="bg-gray-900/80 border border-pink-600 rounded-xl p-6 shadow-lg">
+        <div class="flex justify-between items-center mb-4">
+            <h1 class="text-3xl font-bold text-white">Courses</h1>
+            <a asp-page="Courses" asp-page-handler="Create" class="px-4 py-2 rounded-md text-white bg-gradient-to-r from-pink-600 to-pink-400">+ Add Course</a>
+        </div>
+
+        @if (Model.Message != null)
+        {
+            <div class="mb-4 text-pink-200 font-medium">@Model.Message</div>
+        }
+
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-white">
+                <thead>
+                    <tr class="text-pink-300">
+                        <th class="px-3 py-2">Course Name</th>
+                        <th class="px-3 py-2">Code</th>
+                        <th class="px-3 py-2">Teacher</th>
+                        <th class="px-3 py-2">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var course in Model.Courses)
+                    {
+                        <tr class="border-b border-gray-800">
+                            <td class="px-3 py-2">@course.Name</td>
+                            <td class="px-3 py-2">@course.Code</td>
+                            <td class="px-3 py-2">@course.Teacher?.Name</td>
+                            <td class="px-3 py-2 space-x-2">
+                                <a asp-page="Courses" asp-page-handler="Edit" asp-route-id="@course.Id" class="px-2 py-1 rounded btn-sm text-white bg-pink-500">Edit</a>
+                                <a asp-page="Courses" asp-page-handler="Delete" asp-route-id="@course.Id" class="px-2 py-1 rounded btn-sm text-white bg-red-600" onclick="return confirm('Are you sure?')">Delete</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    @section Scripts {
+        @if (Model.ShowForm)
+        {
+            <div class="modal modal-open">
+                <div class="modal-box w-11/12 max-w-md bg-gray-900 text-white">
+                    <h3 class="font-bold text-lg text-pink-300">@(Model.EditingCourse?.Id > 0 ? "Edit" : "Add") Course</h3>
+                    <form method="post" class="space-y-4 mt-4">
+                        @if (Model.EditingCourse?.Id > 0)
+                        {
+                            <input type="hidden" asp-for="EditingCourse.Id" />
+                        }
+                        
+                        <div class="form-control">
+                            <label class="label"><span class="label-text text-pink-200">Course Name</span></label>
+                            <input type="text" asp-for="EditingCourse.Name" class="input input-bordered bg-black text-white border-gray-700" required />
+                        </div>
+
+                        <div class="form-control">
+                            <label class="label"><span class="label-text text-pink-200">Course Code</span></label>
+                            <input type="text" asp-for="EditingCourse.Code" class="input input-bordered bg-black text-white border-gray-700" required />
+                        </div>
+
+                        <div class="form-control">
+                            <label class="label"><span class="label-text text-pink-200">Teacher</span></label>
+                            <select asp-for="EditingCourse.TeacherId" class="select select-bordered bg-black text-white border-gray-700" required>
+                                <option value="">Select a teacher</option>
+                                @foreach (var teacher in Model.Teachers)
+                                {
+                                    <option value="@teacher.Id">@teacher.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="modal-action">
+                            <button type="submit" class="px-4 py-2 rounded-md text-white bg-gradient-to-r from-pink-600 to-pink-400">Save</button>
+                            <a asp-page="Courses" class="px-4 py-2 rounded-md border border-gray-700 text-white">Cancel</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        }
+    }
+</div>

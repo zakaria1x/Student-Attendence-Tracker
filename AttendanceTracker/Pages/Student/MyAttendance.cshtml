@@ -1,0 +1,83 @@
+@page
+@model AttendanceTracker.Pages.Student.MyAttendanceModel
+@{
+    ViewData["Title"] = "My Attendance";
+}
+
+<div class="space-y-4">
+    <h1 class="text-3xl font-bold">My Attendance</h1>
+
+    @if (Model.CourseAttendances.Count > 0)
+    {
+        @foreach (var courseGroup in Model.CourseAttendances)
+        {
+            <div class="card bg-base-100 shadow-md">
+                <div class="card-body">
+                    <h2 class="card-title">@courseGroup.Course?.Name (@courseGroup.Course?.Code)</h2>
+                    
+                    <div class="overflow-x-auto">
+                        <table class="table table-sm w-full">
+                            <thead>
+                                <tr>
+                                    <th>Date</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var attendance in courseGroup.Attendances.OrderByDescending(a => a.Date))
+                                {
+                                    <tr>
+                                        <td>@attendance.Date.ToString("yyyy-MM-dd")</td>
+                                        <td>
+                                            @if (attendance.Status == "P")
+                                            {
+                                                <span class="badge badge-success">Present</span>
+                                            }
+                                            else if (attendance.Status == "A")
+                                            {
+                                                <span class="badge badge-error">Absent</span>
+                                            }
+                                            else if (attendance.Status == "L")
+                                            {
+                                                <span class="badge badge-warning">Late</span>
+                                            }
+                                            else if (attendance.Status == "E")
+                                            {
+                                                <span class="badge badge-info">Excused</span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="stats shadow mt-4">
+                        <div class="stat">
+                            <div class="stat-title">Present</div>
+                            <div class="stat-value text-success">@courseGroup.Attendances.Count(a => a.Status == "P")</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Absent</div>
+                            <div class="stat-value text-error">@courseGroup.Attendances.Count(a => a.Status == "A")</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Late</div>
+                            <div class="stat-value text-warning">@courseGroup.Attendances.Count(a => a.Status == "L")</div>
+                        </div>
+                        <div class="stat">
+                            <div class="stat-title">Excused</div>
+                            <div class="stat-value text-info">@courseGroup.Attendances.Count(a => a.Status == "E")</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="alert">
+            <span>No attendance records yet.</span>
+        </div>
+    }
+</div>

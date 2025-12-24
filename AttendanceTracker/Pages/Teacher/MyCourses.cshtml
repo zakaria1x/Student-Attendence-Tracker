@@ -1,0 +1,37 @@
+@page
+@model AttendanceTracker.Pages.Teacher.MyCoursesModel
+@{
+    ViewData["Title"] = "My Courses";
+}
+
+<div class="max-w-6xl mx-auto p-6">
+    <div class="bg-gray-900/80 border border-pink-600 rounded-xl p-6 shadow-lg">
+        <div class="flex items-center justify-between mb-6">
+            <h1 class="text-3xl font-bold text-white">My Courses</h1>
+            <div class="text-pink-300">Your assigned courses</div>
+        </div>
+
+        <div class="grid gap-6 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            @foreach (var course in Model.Courses)
+            {
+                <div
+                    class="p-6 rounded-lg bg-black/30 border border-pink-700 transform hover:scale-102 transition-transform duration-200">
+                    <h2 class="text-xl font-semibold text-white">@course.Name</h2>
+                    <p class="text-sm text-pink-200 mt-1">@course.Code</p>
+                    <div class="mt-4 flex gap-2 justify-end">
+                        <a asp-page="MarkAttendance" asp-route-courseId="@course.Id"
+                            class="px-3 py-2 rounded-md text-white bg-gradient-to-r from-pink-600 to-pink-400">Mark
+                            Attendance</a>
+                        <a asp-page="AttendanceHistory" asp-route-courseId="@course.Id"
+                            class="px-3 py-2 rounded-md text-white bg-pink-500/80">History</a>
+                    </div>
+                </div>
+            }
+        </div>
+
+        @if (Model.Courses.Count == 0)
+        {
+            <div class="mt-6 text-pink-200">No courses assigned yet.</div>
+        }
+    </div>
+</div>

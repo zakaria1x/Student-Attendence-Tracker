@@ -1,0 +1,27 @@
+## Visual Studio Code
+.vscode/
+.vs/
+.idea/
+
+## Build & Output
+bin/
+obj/
+*.dll
+*.exe
+*.pdb
+
+## Database
+attendance.db
+*.db
+
+## Environment
+appsettings.*.json
+!appsettings.json
+
+## OS
+.DS_Store
+Thumbs.db
+
+## npm (if ever added)
+node_modules/
+package-lock.json
